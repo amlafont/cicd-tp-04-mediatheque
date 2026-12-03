@@ -2,6 +2,7 @@ package fr.tilleuls.mediatheque.catalogue;
 
 import fr.tilleuls.mediatheque.model.Document;
 import fr.tilleuls.mediatheque.model.TypeDocument;
+import io.qameta.allure.*;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
@@ -13,6 +14,8 @@ import java.util.concurrent.TimeUnit;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 
+@Epic("Catalogue")
+@Feature("Catalogue")
 class CatalogueTest {
 
     private final Catalogue catalogue = new Catalogue();
@@ -26,7 +29,7 @@ class CatalogueTest {
         catalogue.ajouter(petitPrince);
         catalogue.ajouter(asterix);
     }
-
+    
     @Test
     void la_recherche_ignore_les_majuscules_et_les_accents() {
         assertEquals(List.of(miserables), catalogue.rechercherParTitre("MISERABLES", 20));
