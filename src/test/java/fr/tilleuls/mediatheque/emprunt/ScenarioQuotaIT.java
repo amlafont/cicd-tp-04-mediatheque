@@ -4,6 +4,8 @@ import fr.tilleuls.mediatheque.model.Adherent;
 import fr.tilleuls.mediatheque.model.Categorie;
 import fr.tilleuls.mediatheque.model.Document;
 import fr.tilleuls.mediatheque.model.TypeDocument;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
@@ -13,6 +15,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /**
  * Le service et le dépôt PostgreSQL ensemble : un enfant ne peut pas dépasser son quota.
  */
+@Epic("Emprunts")
+@Feature("Emprunts")
 @EnabledIfEnvironmentVariable(named = "MEDIATHEQUE_DB_URL", matches = ".+")
 class ScenarioQuotaIT {
 
